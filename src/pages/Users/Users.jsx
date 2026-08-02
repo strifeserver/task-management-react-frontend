@@ -36,16 +36,15 @@ const getSetting = (rows, key, fallback = 50) => {
   return s ? parseInt(s.setting_value, 10) : fallback;
 };
 
-const getFirstDayOfMonth = () => {
+const getFirstDayOfYear = () => {
   const d = new Date();
-  d.setDate(1);
+  d.setMonth(0, 1);
   return d.toISOString().split('T')[0];
 };
 
-const getLastDayOfMonth = () => {
+const getLastDayOfYear = () => {
   const d = new Date();
-  d.setMonth(d.getMonth() + 1);
-  d.setDate(0);
+  d.setMonth(11, 31);
   return d.toISOString().split('T')[0];
 };
 
@@ -71,8 +70,8 @@ export const Users = () => {
     status: 'all'
   });
   
-  const [dateFrom, setDateFrom] = useState(getFirstDayOfMonth());
-  const [dateTo,   setDateTo]   = useState(getLastDayOfMonth());
+  const [dateFrom, setDateFrom] = useState(getFirstDayOfYear());
+  const [dateTo,   setDateTo]   = useState(getLastDayOfYear());
 
   // ─── Pagination ───────────────────────────────────────────────────────
   const [currentPage, setCurrentPage] = useState(1);
